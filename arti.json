@@ -1,0 +1,15 @@
+{
+  "name": "saaksin/zeoslib",
+  "license": "Modified LGPL-2",
+  "compiler": "3.2.4",
+  "units": [
+    "src/core",
+    "src/plain",
+    "src/parsesql",
+    "src/dbc",
+    "src/component"
+  ],
+  "packages": [
+    "packages/ZeosLib.dpk"
+  ]
+}

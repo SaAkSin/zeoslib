@@ -1,0 +1,87 @@
+diff --git a/src/ZeosLazarus.inc b/src/ZeosLazarus.inc
+index 1bfad8f..c55efe1 100644
+--- a/src/ZeosLazarus.inc
++++ b/src/ZeosLazarus.inc
+@@ -159,7 +159,7 @@
+                   {$DEFINE WITH_FTLONGWORD}                 // ftLongWord is supported
+                   {$DEFINE WITH_FTBYTE}                     // ftByte is supported
+                   {$DEFINE WITH_FTEXTENDED}                 // ftExtended is supported
+-                  {$IF FPC_FULLVERSION >= 30300}
++                  {$IF FPC_FULLVERSION >= 30204} // Changed for Arti Studio on 2026-12-24: the original has 30300, but 3.2.4 has them
+                   {$DEFINE WITH_FTSINGLE}                   // ftSingle is supported
+                   {$DEFINE WITH_FTSHORTINT}                 // ftShortInt is supported
+                   {$IFEND}
+diff --git a/src/component/zconnectiongroup.pas b/src/component/zconnectiongroup.pas
+index 3fddbd2..59d942a 100644
+--- a/src/component/zconnectiongroup.pas
++++ b/src/component/zconnectiongroup.pas
+@@ -59,7 +59,9 @@ uses
+   ZDbcIntfs,ZCompatibility{$IFDEF TLIST_IS_DEPRECATED}, ZSysUtils, ZClasses{$ENDIF};
+ 
+ const
+-  mask = 'æææ#2ææ0#ææ39æ-V„–FFVæææ';  { define your own mask  }
++  // Changed for Arti Studio on 2026-12-24: the same bytes as numbers, for sources in UTF-8
++  mask: array[1..24] of Byte = ($E6, $E6, $E6, $23, $32, $E6, $E6, $30, $23, $E6, $E6, $33, $39, $E6, $2D,
++    $56, $84, $96, $46, $46, $56, $E6, $E6, $E6);  { define your own mask  }
+ 
+ type
+   TZConnectionGroup = class;
+@@ -179,18 +181,39 @@ begin
+ end;
+ 
+ // === { TZConnectionGroup } =============================================
+-function TZConnectionGroup.Decrypt(const str: string): string;
++// Changed for Arti Studio on 2026-12-24: the result of the original is not UTF-8, and a form that is
++// saved as text loses it. Encrypt now writes it as hex:1F2E.... Decrypt still reads the old form.
++function EncodeWithMask(const str: string): string;
+ var n: integer;
+ begin
+-   result:='';
++   SetLength(Result, Length(str));
+    for n:=1 to length(str) do
+-      result:=result+
+-        chr(ord(str[n]) xor ord(mask[((n-1) mod length(mask)) +1]));
++      Result[n] := chr(ord(str[n]) xor mask[((n-1) mod length(mask)) +1]);
++end;
++
++function TZConnectionGroup.Decrypt(const str: string): string;
++var n: integer;
++begin
++   if Copy(str, 1, 4) <> 'hex:' then
++      Result := EncodeWithMask(str)
++   else begin
++      SetLength(Result, (Length(str) - 4) div 2);
++      for n:=1 to length(Result) do
++         Result[n] := chr(StrToIntDef('$' + Copy(str, 3 + 2 * n, 2), 0));
++      Result := EncodeWithMask(Result);
++   end;
+ end;
+ 
+ function TZConnectionGroup.Encrypt(const str: string): string;
++var n: integer;
++    code: string;
+ begin
+-   result:=Decrypt(str); { symmetrical encryption }
++   code := EncodeWithMask(str);
++   Result := '';
++   if code <> '' then
++      Result := 'hex:';
++   for n:=1 to length(code) do
++      Result := Result + IntToHex(ord(code[n]), 2);
+ end;
+ 
+ procedure TZConnectionGroup.ReadPass(reader:treader);
+diff --git a/src/component/zdatasetparam.pas b/src/component/zdatasetparam.pas
+index 6726bdb..962e803 100644
+--- a/src/component/zdatasetparam.pas
++++ b/src/component/zdatasetparam.pas
+@@ -3044,7 +3044,8 @@ begin
+     case FSQLDataType of
+       stBytes:  TBytes(DataAddr^) := {$IFDEF TBLOBDATA_IS_TBYTES}Value{$ELSE}BufferToBytes(Pointer(Value), Length(Value)){$ENDIF};
+       stBinaryStream: if Integer(Index) < 0
+-            then IZBlob(DataAddr^) := TZLocalMemBLob.Create(nil).CreateWithData(Pointer(Value), Length(Value))
++            // Changed for Arti Studio on 2026-12-24: Create(nil).CreateWithData freed the blob too early
++            then IZBlob(DataAddr^) := TZLocalMemBLob.CreateWithData(Pointer(Value), Length(Value))
+             else IInterface(DataAddr^) := TZLocalMemBLob.CreateWithData(Pointer(Value), Length(Value));
+       else raise CreateConversionError(FSQLDataType, stBinaryStream);
+     end;
