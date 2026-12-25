@@ -67,7 +67,7 @@ begin
   for I := 0 to High(PaletteItems) do
     if PaletteItems[I].Page = 'Zeos Access' then
       Inc(Count);
-  Check('components: ' + IntToStr(Count), Count = 17);
+  Check('components: ' + IntToStr(Count), Count = 18);
   Check('unit of TZConnection', UnitOfClass(TZConnection) = 'ZConnection');
 end;
 
