@@ -76,12 +76,19 @@ SQLite는 macOS에 들어 있는 것을 씁니다.
 
 MariaDB와 MySQL에서는 `AsFloat`로 넣은 값이 15자리까지만 저장됩니다. 금액처럼 정확해야 하는 값은 `decimal` 열에 `AsFMTBCD`로 넣고, 실수의 모든 자리가 필요하면 `Connection.Properties`에 `MinExecCountBeforePrepare=0`을 더합니다.
 
+### 아주 긴 목록
+
+`TZPageSource`는 아띠 스튜디오의 `TPagedQuery`가 ZeosLib의 접속으로 필요한 쪽만 읽게 합니다. 수백만 행도 첫 화면이 바로 나옵니다. 팔레트의 **Zeos Access** 쪽에 있고, `Connection`과 `TableName`(또는 `SQL`)을 정해 `TPagedQuery.Source`에 연결합니다. 사용법은 아띠 스튜디오의 `docs/paging.md`에 있습니다.
+
+`ZPageSource` 유닛은 `Data.Paging.Sql`이 있는 아띠 스튜디오가 필요합니다. 나머지 유닛은 이 유닛을 쓰지 않습니다. SQLite의 `decimal` 열은 ZeosLib가 실수로 읽습니다.
+
 ## 원본과 다른 점
 
 - 파일 이름을 소문자로 바꿨습니다. 원본은 유닛 이름의 대소문자가 파일과 다른 곳이 있어 리눅스에서 컴파일되지 않습니다.
 - `src/ZeosLazarus.inc`: Free Pascal 3.2.4에 새로 생긴 필드 형식을 알게 했습니다. 원본은 3.2.4에서 컴파일되지 않습니다.
 - `TZConnectionGroup`: 폼에 저장한 사용자와 암호가 깨지지 않게, 16진수로 적습니다. 원본처럼 간단히 가리는 것일 뿐 암호화가 아니므로, 실제 암호는 폼에 저장하지 마세요. 예전 형식도 읽습니다.
 - `TZParam.AsBlob`: Free Pascal에서 값을 넣고 실행하면 프로그램이 멈추던 문제를 고쳤습니다.
+- `arti/zpagesource.pas`: 이 패키지에서 더한 유닛입니다.
 - `design/zeosartireg.pas`: 원본의 `ZComponentReg` 대신 아띠 스튜디오의 팔레트에 컴포넌트를 등록합니다. `Protocol`, `TableName`, `StoredProcName`은 목록에서 고를 수 있습니다. 표와 프로시저의 목록은 접속해 있을 때만 나옵니다.
 
 고친 줄에는 `Changed for Arti Studio`와 날짜가 적혀 있고, 모두 `scripts/arti.patch`에 있습니다. 다음은 뺐습니다.
@@ -102,7 +109,7 @@ tests/run.sh
 
 ## 시험
 
-Free Pascal 3.2.4가 필요합니다. 모든 유닛을 아띠 스튜디오와 같은 옵션으로 컴파일하고, SQLite 파일에 한글, 소수, 날짜, BLOB을 쓰고 다시 읽습니다. 다른 데이터베이스는 `ZEOS_TESTS`에 적으면 함께 시험합니다([형식](tests/ZeosTests.dpr)). `ARTI_STUDIO`에 아띠 스튜디오의 소스 폴더를 적으면 팔레트 등록도 시험합니다. 리눅스에서도 됩니다.
+Free Pascal 3.2.4가 필요합니다. 모든 유닛을 아띠 스튜디오와 같은 옵션으로 컴파일하고, SQLite 파일에 한글, 소수, 날짜, BLOB을 쓰고 다시 읽습니다. 다른 데이터베이스는 `ZEOS_TESTS`에 적으면 함께 시험합니다([형식](tests/ZeosTests.dpr)). `ARTI_STUDIO`에 아띠 스튜디오의 소스 폴더를 적으면 팔레트 등록과 `TZPageSource`도 시험합니다. 리눅스에서도 됩니다.
 
 ```sh
 tests/run.sh

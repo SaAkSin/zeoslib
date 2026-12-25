@@ -172,6 +172,7 @@ contains
   ZStoredProcedure in '../src/component/zstoredprocedure.pas',
   ZStreamBlob in '../src/component/zstreamblob.pas',
   ZTransaction in '../src/component/ztransaction.pas',
+  ZPageSource in '../arti/zpagesource.pas',
   ZeosArtiReg in '../design/zeosartireg.pas';
 
 end.

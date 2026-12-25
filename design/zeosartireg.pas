@@ -17,7 +17,7 @@ implementation
 uses
   SysUtils, Classes, TypInfo, DesignIntf, DesignEditors, ZAbstractConnection, ZAbstractRODataset,
   ZConnection, ZConnectionGroup, ZDataset, ZEventListener, ZGroupedConnection, ZIBEventAlerter,
-  ZPgEventAlerter, ZSequence, ZSqlMetadata, ZSqlMonitor, ZSqlProcessor, ZSqlUpdate,
+  ZPageSource, ZPgEventAlerter, ZSequence, ZSqlMetadata, ZSqlMonitor, ZSqlProcessor, ZSqlUpdate,
   ZStoredProcedure;
 
 type
@@ -117,7 +117,7 @@ begin
   RegisterComponents('Zeos Access', [TZConnection, TZTransaction, TZReadOnlyQuery, TZQuery,
     TZTable, TZMemTable, TZUpdateSQL, TZConnectionGroup, TZGroupedConnection, TZEventListener,
     TZStoredProc, TZSQLMetadata, TZSQLProcessor, TZSQLMonitor, TZSequence, TZIBEventAlerter,
-    TZPgEventAlerter]);
+    TZPgEventAlerter, TZPageSource]);
   RegisterClasses([TZDateField, TZDateTimeField, TZTimeField, TZBooleanField, TZSmallIntField,
     TZShortIntField, TZWordField, TZByteField, TZIntegerField, TZInt64Field, TZCardinalField,
     TZUInt64Field, TZDoubleField, TZSingleField, TZBCDField, TZFMTBCDField, TZGuidField,
@@ -126,6 +126,7 @@ begin
   RegisterPropertyEditor(TypeInfo(string), TZConnection, 'Protocol', TProtocolProperty);
   RegisterPropertyEditor(TypeInfo(string), TZConnectionGroup, 'Protocol', TProtocolProperty);
   RegisterPropertyEditor(TypeInfo(string), TZTable, 'TableName', TTableNameProperty);
+  RegisterPropertyEditor(TypeInfo(string), TZPageSource, 'TableName', TTableNameProperty);
   RegisterPropertyEditor(TypeInfo(string), TZStoredProc, 'StoredProcName',
     TStoredProcNameProperty);
 end;
