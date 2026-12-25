@@ -156,4 +156,9 @@ begin
   Result := Rows;
 end;
 
+initialization
+
+finalization
+  EndPageWorkers;
+
 end.
