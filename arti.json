@@ -1,7 +1,11 @@
 {
   "name": "saaksin/zeoslib",
   "license": "Modified LGPL-2",
+  "platforms": ["macos", "linux64"],
   "compiler": "3.2.4",
+  "external": [
+    "PostgreSQL, MariaDB, MySQL, SQLite, Firebird 가운데 쓰는 것의 클라이언트 라이브러리"
+  ],
   "units": [
     "src/core",
     "src/plain",
