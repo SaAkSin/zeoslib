@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><mask id="gap"><path d="M0 0H24V24H0Z" fill="#FFFFFF"/><circle cx="17.5" cy="16.5" r="6.5" fill="#000000"/></mask>
+<g mask="url(#gap)"><path d="M3.5 5.0V18.0A7.0 2.5 0 0 0 17.5 18.0V5.0" fill="#E0E8EF" stroke="#485A70" stroke-width="1"/>
+<ellipse cx="10.5" cy="5.0" rx="7.0" ry="2.5" fill="#E0E8EF" stroke="#485A70"/></g>
+<circle cx="17.5" cy="16.5" r="5.5" fill="#2078C8"/>
+<rect x="16.5" y="12.5" width="2" height="2" fill="#FFFFFF"/>
+<rect x="16.5" y="15.5" width="2" height="5" fill="#FFFFFF"/></svg>
