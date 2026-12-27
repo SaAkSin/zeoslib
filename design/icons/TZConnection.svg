@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><mask id="gap"><path d="M0 0H24V24H0Z" fill="#FFFFFF"/><path d="M10 16.5L16 11V14.5H24V18.5H16V22Z" fill="#000000"/></mask>
-<g mask="url(#gap)"><path d="M3.5 5.0V18.0A7.0 2.5 0 0 0 17.5 18.0V5.0" fill="#E0E8EF" stroke="#485A70" stroke-width="1"/>
-<ellipse cx="10.5" cy="5.0" rx="7.0" ry="2.5" fill="#E0E8EF" stroke="#485A70"/></g>
+<g mask="url(#gap)"><path d="M1.5 5.0V18.0A7.0 2.5 0 0 0 15.5 18.0V5.0" fill="#E0E8EF" stroke="#485A70" stroke-width="1"/>
+<ellipse cx="8.5" cy="5.0" rx="7.0" ry="2.5" fill="#E0E8EF" stroke="#485A70"/></g>
 <path d="M11.5 16.5L15.5 12.5V20.5Z" fill="#30A040"/>
-<rect x="15" y="15.5" width="8" height="2" fill="#30A040"/></svg>
+<rect x="15" y="15.5" width="8" height="2" fill="#30A040"/>
+<path d="M17.5 1H23.5V2.8L20 6.4H23.5V8H17.5V6.2L21 2.6H17.5Z" fill="#2078C8"/></svg>
