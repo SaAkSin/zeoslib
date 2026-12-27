@@ -40,5 +40,4 @@ rm "$WORK/new/src/component/zmethodinthread.pas"
 (cd "$WORK/new" && GIT_CEILING_DIRECTORIES="$WORK" git apply --whitespace=nowarn "$PATCH")
 rm -rf src
 mv "$WORK/new/src" src
-cp "$FROM/component/ZComponent.dcr" design/ZComponent.dcr
 echo "src has ZeosLib $VERSION."

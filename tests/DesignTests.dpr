@@ -4,8 +4,8 @@ program DesignTests;
 {$APPTYPE CONSOLE}
 
 uses
-  SysUtils, Classes, TypInfo, DesignIntf, DesignEditors, Ide.Components, Ide.Packages,
-  ZConnection, ZeosArtiReg;
+  SysUtils, Classes, TypInfo, DesignIntf, DesignEditors, Ide.Components, Ide.Icons,
+  Ide.Packages, ZConnection, ZeosArtiReg;
 
 type
   TReader = class
@@ -62,11 +62,16 @@ var
   I, Count: Integer;
 begin
   RegisterUnit('ZeosArtiReg', Register);
+  LoadIcons(ExtractFilePath(ParamStr(1)) + '../design/ZComponent.dcr');
   Check('no errors: ' + RegisterErrors, RegisterErrors = '');
   Count := 0;
   for I := 0 to High(PaletteItems) do
     if PaletteItems[I].Page = 'Zeos Access' then
+    begin
       Inc(Count);
+      Check('picture of ' + PaletteItems[I].ComponentClass.ClassName,
+        FindIcon(PaletteItems[I].ComponentClass.ClassName) <> nil);
+    end;
   Check('components: ' + IntToStr(Count), Count = 18);
   Check('unit of TZConnection', UnitOfClass(TZConnection) = 'ZConnection');
 end;

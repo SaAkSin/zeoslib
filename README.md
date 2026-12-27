@@ -89,6 +89,7 @@ MariaDB와 MySQL에서는 `AsFloat`로 넣은 값이 15자리까지만 저장됩
 - `TZConnectionGroup`: 폼에 저장한 사용자와 암호가 깨지지 않게, 16진수로 적습니다. 원본처럼 간단히 가리는 것일 뿐 암호화가 아니므로, 실제 암호는 폼에 저장하지 마세요. 예전 형식도 읽습니다.
 - `TZParam.AsBlob`: Free Pascal에서 값을 넣고 실행하면 프로그램이 멈추던 문제를 고쳤습니다.
 - `arti/zpagesource.pas`: 이 패키지에서 더한 유닛입니다.
+- `design/ZComponent.dcr`: 팔레트 아이콘을 아띠 스튜디오의 모양으로 새로 그렸습니다. 오른쪽 위의 Z가 ZeosLib의 표시입니다.
 - `design/zeosartireg.pas`: 원본의 `ZComponentReg` 대신 아띠 스튜디오의 팔레트에 컴포넌트를 등록합니다. `Protocol`, `TableName`, `StoredProcName`은 목록에서 고를 수 있습니다. 표와 프로시저의 목록은 접속해 있을 때만 나옵니다.
 
 고친 줄에는 `Changed for Arti Studio`와 날짜가 적혀 있고, 모두 `scripts/arti.patch`에 있습니다. 다음은 뺐습니다.
@@ -106,6 +107,8 @@ scripts/update.sh 8.0.0
 git diff
 tests/run.sh
 ```
+
+팔레트 아이콘의 원본은 `design/icons`의 SVG입니다. 고친 다음 `scripts/icons.py`로 `design/ZComponent.dcr`을 만듭니다.
 
 ## 시험
 
