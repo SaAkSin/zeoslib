@@ -5914,6 +5914,10 @@ const
       {$IFDEF WITH_FTSINGLE}
         , ftSingle
       {$ENDIF}
+      // Changed for Arti Studio on 2027-01-02: Free Pascal 3.3.1 has another type
+      {$IF DECLARED(ftTimeStampOffset)}
+        , ftDateTime{ftTimeStampOffset}
+      {$IFEND}
     {$ENDIF}
 {$ELSE !FPC}
 {$IF CompilerVersion >= 18} //additional Types since D2006 and D2007
