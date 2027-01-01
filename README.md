@@ -86,6 +86,7 @@ MariaDB와 MySQL에서는 `AsFloat`로 넣은 값이 15자리까지만 저장됩
 
 - 파일 이름을 소문자로 바꿨습니다. 원본은 유닛 이름의 대소문자가 파일과 다른 곳이 있어 리눅스에서 컴파일되지 않습니다.
 - `src/ZeosLazarus.inc`: Free Pascal 3.2.4에 새로 생긴 필드 형식을 알게 했습니다. 원본은 3.2.4에서 컴파일되지 않습니다.
+- `src/component/zabstractrodataset.pas`: Free Pascal 3.3.1에 새로 생긴 필드 형식(`ftTimeStampOffset`)을 알게 했습니다.
 - `TZConnectionGroup`: 폼에 저장한 사용자와 암호가 깨지지 않게, 16진수로 적습니다. 원본처럼 간단히 가리는 것일 뿐 암호화가 아니므로, 실제 암호는 폼에 저장하지 마세요. 예전 형식도 읽습니다.
 - `TZParam.AsBlob`: Free Pascal에서 값을 넣고 실행하면 프로그램이 멈추던 문제를 고쳤습니다.
 - `arti/zpagesource.pas`: 이 패키지에서 더한 유닛입니다.
@@ -112,7 +113,7 @@ tests/run.sh
 
 ## 시험
 
-Free Pascal 3.2.4가 필요합니다. 모든 유닛을 아띠 스튜디오와 같은 옵션으로 컴파일하고, SQLite 파일에 한글, 소수, 날짜, BLOB을 쓰고 다시 읽습니다. 다른 데이터베이스는 `ZEOS_TESTS`에 적으면 함께 시험합니다([형식](tests/ZeosTests.dpr)). `ARTI_STUDIO`에 아띠 스튜디오의 소스 폴더를 적으면 팔레트 등록과 `TZPageSource`도 시험합니다. 리눅스에서도 됩니다.
+Free Pascal 3.2.4나 3.3.1이 필요합니다. 모든 유닛을 아띠 스튜디오와 같은 옵션으로 컴파일하고, SQLite 파일에 한글, 소수, 날짜, BLOB을 쓰고 다시 읽습니다. 다른 데이터베이스는 `ZEOS_TESTS`에 적으면 함께 시험합니다([형식](tests/ZeosTests.dpr)). `ARTI_STUDIO`에 아띠 스튜디오의 소스 폴더를 적으면 팔레트 등록과 `TZPageSource`도 시험합니다. 리눅스에서도 됩니다.
 
 ```sh
 tests/run.sh

@@ -35,7 +35,8 @@ if [ -n "$ARTI_STUDIO" ]; then
   PACKAGE_PATHS="$PACKAGE_PATHS -Fuarti -dVCL_HEADLESS -Fudesign -Fu$ARTI_STUDIO/src/vcl
     -Fu$ARTI_STUDIO/src/lnet/src -Fi$ARTI_STUDIO/src/lnet/src -Fu$ARTI_STUDIO/src/ide
     -Fu$ARTI_STUDIO/src/packages -Fu$ARTI_STUDIO/src/terminal -Fu$ARTI_STUDIO/src/sql
-    -Fu$ARTI_STUDIO/src/uml -Fu$ARTI_STUDIO/src/paravel/src"
+    -Fu$ARTI_STUDIO/src/uml -Fu$ARTI_STUDIO/src/paravel/src -Fu$ARTI_STUDIO/src/mcp/src
+    -Fu$ARTI_STUDIO/src/update -Fu$ARTI_STUDIO/src/misihi/tools"
   compile -v0e -gl "-FU$OUT/design" "-FE$OUT" tests/DesignTests.dpr
   VCL_HEADLESS=1 "$OUT/DesignTests" "$(pwd)/packages/ZeosLib.dpk"
   compile -v0e -gl "-FU$OUT/design" "-FE$OUT" tests/PageTests.dpr

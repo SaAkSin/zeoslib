@@ -11,6 +11,21 @@ index 1bfad8f..c55efe1 100644
                    {$DEFINE WITH_FTSINGLE}                   // ftSingle is supported
                    {$DEFINE WITH_FTSHORTINT}                 // ftShortInt is supported
                    {$IFEND}
+diff --git a/src/component/zabstractrodataset.pas b/src/component/zabstractrodataset.pas
+index ffff664..b01a806 100644
+--- a/src/component/zabstractrodataset.pas
++++ b/src/component/zabstractrodataset.pas
+@@ -5914,6 +5914,10 @@ const
+       {$IFDEF WITH_FTSINGLE}
+         , ftSingle
+       {$ENDIF}
++      // Changed for Arti Studio on 2027-01-02: Free Pascal 3.3.1 has another type
++      {$IF DECLARED(ftTimeStampOffset)}
++        , ftDateTime{ftTimeStampOffset}
++      {$IFEND}
+     {$ENDIF}
+ {$ELSE !FPC}
+ {$IF CompilerVersion >= 18} //additional Types since D2006 and D2007
 diff --git a/src/component/zconnectiongroup.pas b/src/component/zconnectiongroup.pas
 index 3fddbd2..59d942a 100644
 --- a/src/component/zconnectiongroup.pas
